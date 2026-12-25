@@ -1,66 +1,47 @@
-# Customer-Segmentation-using-K-Means-Clustering
-## 📌 Overview
-This project performs customer segmentation using unsupervised learning on large-scale retail transaction data. The objective is to group customers based on purchasing behavior to support targeted marketing, retention strategies, and business decision-making.
+# Customer Segmentation using K-Means Clustering
 
-## 📂 Dataset
-* Source: UCI Machine Learning Repository
-* Dataset: Online Retail
-* Records: 500,000+ transaction records
-* Customers: ~4,000 unique customers
-## Key Columns
-* CustomerID
-* InvoiceNo
-* InvoiceDate
-* Quantity
-* UnitPrice
-* Country
-The raw transactional data was cleaned and aggregated to customer-level features before clustering.
+Grouping the customers of an online retailer by how they buy, using RFM features (recency, frequency, monetary value) and K-Means. The groups can be used to target marketing and to spot customers who may be leaving.
 
-## ⚙️ Tech Stack
-* Python
-* Pandas, NumPy
-* Matplotlib, Seaborn
-* Scikit-learn
+## Dataset
 
-## 🔄 Project Workflow
-1. Problem Framing Segmentation of customers using unsupervised learning (no labels available).
-2. Data Cleaning
-    * Removed missing CustomerID
-    * Removed cancelled/returned transactions
-    * Filtered invalid quantities and prices
-3. Feature Engineering (RFM Analysis)
-    * Recency: Days since last purchase
-    * Frequency: Number of transactions
-    * Monetary: Total spending
-4. Exploratory Data Analysis (EDA)
-    * Analyzed feature distributions and skewness
-    * Identified need for feature scaling
-5. Clustering
-    * Applied K-Means clustering
-    * Optimized number of clusters using Elbow Method and Silhouette Score
-6. Dimensionality Reduction
-    * Used PCA for 2D visualization of customer segments
+Online Retail, from the UCI Machine Learning Repository: 500,000+ transactions from about 4,000 customers. The columns used are CustomerID, InvoiceNo, InvoiceDate, Quantity, UnitPrice and Country.
 
-## 📊 Results
-* Successfully identified distinct customer segments
-* Clear separation between:
-    * High-value loyal customers
-    * Frequent low-spend customers
-    * At-risk or churn-prone customers
-    * Occasional buyers
+The transactions are cleaned and summed up per customer before clustering.
 
-## 💡 Business Impact
-* Enables targeted marketing campaigns
-* Helps prioritize high-value customers
-* Identifies churn-risk customers for retention strategies
+## Tools
 
-## ⚠️ Limitations
-* Clusters are sensitive to outliers
-* No ground-truth labels for validation
-* Segmentation quality depends on feature engineering
+Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn
 
-## 🚀 Future Improvements
-* Try alternative clustering methods (DBSCAN, Hierarchical)
-* Add temporal features
-* Evaluate cluster stability over time
+## What I did
 
+1. Cleaned the data: removed rows with no CustomerID, cancelled or returned orders, and invalid quantities and prices
+2. Built the RFM features for each customer
+    * Recency: days since the last purchase
+    * Frequency: number of transactions
+    * Monetary: total spend
+3. Looked at the distributions, which are heavily skewed, and scaled the features
+4. Ran K-Means and compared cluster counts with the elbow method and silhouette score
+5. Used PCA to plot the clusters in 2D
+
+## Results
+
+Four customer groups:
+
+* High-value loyal customers
+* Frequent low-spend customers
+* At-risk customers who may be leaving
+* Occasional buyers
+
+A shop could put its best offers in front of the first group and try to win back the third.
+
+## Limitations
+
+* K-Means is sensitive to outliers
+* There are no labels to check the clusters against
+* The result depends on the features chosen
+
+## Next steps
+
+* Try DBSCAN and hierarchical clustering
+* Add features that change over time
+* Check whether the clusters stay stable over time
